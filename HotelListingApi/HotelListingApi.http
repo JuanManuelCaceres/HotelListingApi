@@ -1,0 +1,38 @@
+@HotelListingApi_HostAddress = https://localhost:7239
+
+GET {{HotelListingApi_HostAddress}}/api/hotels
+
+###
+
+POST {{HotelListingApi_HostAddress}}/api/hotels
+Content-Type: application/json
+
+{
+  "id":3,
+  "name":"Hotel California",
+  "address":"42 Sunset Boulevard, Los Angeles, CA 90001",
+  "rating":4.5
+}
+
+###
+
+@id=3
+DELETE {{HotelListingApi_HostAddress}}/api/hotels/{{id}}
+
+###
+
+GET {{HotelListingApi_HostAddress}}/api/hotels/{{id}}
+
+###
+
+PUT {{HotelListingApi_HostAddress}}/api/hotels/{{id}}
+Content-Type: application/json
+
+{
+  "id":3,
+  "name":"Testing PUT",
+  "address":"42 Sunset Boulevard, Los Angeles, CA 90001",
+  "rating":4.5
+}
+
+###
